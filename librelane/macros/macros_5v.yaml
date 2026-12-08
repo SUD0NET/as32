@@ -78,7 +78,7 @@ MACROS:
         location: [26, "expr::$DIE_AREA[3] - 169.25"]
         orientation: N
 
-  # 5V SRAM
+  # 5V SRAM (16 KB = 16 banks x 512 x 16-bit = 32 macros)
   gf180mcu_fd_ip_sram__sram512x8m8wm1:
     gds:
       - pdk_dir::libs.ref/gf180mcu_fd_ip_sram/gds/gf180mcu_fd_ip_sram__sram512x8m8wm1.gds
@@ -94,16 +94,202 @@ MACROS:
       "*_ss_125C_4v50":
         - pdk_dir::libs.ref/gf180mcu_fd_ip_sram/lib/gf180mcu_fd_ip_sram__sram512x8m8wm1__ss_125C_4v50.lib
     instances:
-      # Make sure to specify the SRAMs in pdn_cfg.tcl
-      i_chip_core.sram_0:
-        location: [490, 500]
-        orientation: N
-      i_chip_core.sram_1:
-        location: [970, 500]
+      # Left 2 columns (X = 480, 1000) — Banks 0..6 (14 macros)
+      i_chip_core.u_sram_0_lo:
+        location:
+          - 480
+          - 500
+        orientation: E
+      i_chip_core.u_sram_0_hi:
+        location:
+          - 1000
+          - 500
+        orientation: E
+      i_chip_core.u_sram_1_lo:
+        location:
+          - 480
+          - 1040
+        orientation: E
+      i_chip_core.u_sram_1_hi:
+        location:
+          - 1000
+          - 1040
+        orientation: E
+      i_chip_core.u_sram_2_lo:
+        location:
+          - 480
+          - 1580
+        orientation: E
+      i_chip_core.u_sram_2_hi:
+        location:
+          - 1000
+          - 1580
+        orientation: E
+      i_chip_core.u_sram_3_lo:
+        location:
+          - 480
+          - 2120
+        orientation: E
+      i_chip_core.u_sram_3_hi:
+        location:
+          - 1000
+          - 2120
+        orientation: E
+      i_chip_core.u_sram_4_lo:
+        location:
+          - 480
+          - 2660
+        orientation: E
+      i_chip_core.u_sram_4_hi:
+        location:
+          - 1000
+          - 2660
+        orientation: E
+      i_chip_core.u_sram_5_lo:
+        location:
+          - 480
+          - 3200
+        orientation: E
+      i_chip_core.u_sram_5_hi:
+        location:
+          - 1000
+          - 3200
+        orientation: E
+      i_chip_core.u_sram_6_lo:
+        location:
+          - 480
+          - 3740
+        orientation: E
+      i_chip_core.u_sram_6_hi:
+        location:
+          - 1000
+          - 3740
         orientation: E
 
-# This is an alternative method compared to
-# specifying the power connections in the RTL
+      # Right 2 columns (X = 2445, 2965) — Banks 7..13 (14 macros)
+      i_chip_core.u_sram_7_lo:
+        location:
+          - 2445
+          - 500
+        orientation: W
+      i_chip_core.u_sram_7_hi:
+        location:
+          - 2965
+          - 500
+        orientation: W
+      i_chip_core.u_sram_8_lo:
+        location:
+          - 2445
+          - 1040
+        orientation: W
+      i_chip_core.u_sram_8_hi:
+        location:
+          - 2965
+          - 1040
+        orientation: W
+      i_chip_core.u_sram_9_lo:
+        location:
+          - 2445
+          - 1580
+        orientation: W
+      i_chip_core.u_sram_9_hi:
+        location:
+          - 2965
+          - 1580
+        orientation: W
+      i_chip_core.u_sram_10_lo:
+        location:
+          - 2445
+          - 2120
+        orientation: W
+      i_chip_core.u_sram_10_hi:
+        location:
+          - 2965
+          - 2120
+        orientation: W
+      i_chip_core.u_sram_11_lo:
+        location:
+          - 2445
+          - 2660
+        orientation: W
+      i_chip_core.u_sram_11_hi:
+        location:
+          - 2965
+          - 2660
+        orientation: W
+      i_chip_core.u_sram_12_lo:
+        location:
+          - 2445
+          - 3200
+        orientation: W
+      i_chip_core.u_sram_12_hi:
+        location:
+          - 2965
+          - 3200
+        orientation: W
+      i_chip_core.u_sram_13_lo:
+        location:
+          - 2445
+          - 3740
+        orientation: W
+      i_chip_core.u_sram_13_hi:
+        location:
+          - 2965
+          - 3740
+        orientation: W
+
+      # Bottom & Top Bridges (X = 1520, 1980) — Banks 14..15 (4 macros)
+      i_chip_core.u_sram_14_lo:
+        location:
+          - 1520
+          - 500
+        orientation: N
+      i_chip_core.u_sram_14_hi:
+        location:
+          - 1980
+          - 500
+        orientation: N
+      i_chip_core.u_sram_15_lo:
+        location:
+          - 1520
+          - 3740
+        orientation: S
+      i_chip_core.u_sram_15_hi:
+        location:
+          - 1980
+          - 3740
+        orientation: S
+
 PDN_MACRO_CONNECTIONS:
-- "i_chip_core.sram_0 VDD VSS VDD VSS"
-- "i_chip_core.sram_1 VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_0_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_0_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_1_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_1_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_2_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_2_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_3_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_3_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_4_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_4_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_5_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_5_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_6_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_6_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_7_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_7_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_8_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_8_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_9_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_9_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_10_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_10_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_11_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_11_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_12_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_12_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_13_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_13_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_14_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_14_hi VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_15_lo VDD VSS VDD VSS"
+  - "i_chip_core.u_sram_15_hi VDD VSS VDD VSS"
